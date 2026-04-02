@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Kindness History</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .act-item {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .act-date {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .act-text {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .act-notes {
+            color: #666;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f7f7f7;
+            border-radius: 10px;
+        }
+        
+        .impact-rating {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #48bb78;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        
+        .delete-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #fc8181;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        
+        .delete-btn:hover {
+            background: #f56565;
+        }
+        
+        .btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 20px;
+        }
+        
+        .back-btn {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📜 Your Kindness Journey</h1>
+            <p>Every act of kindness makes a difference</p>
+        </div>
+        
+        {% if acts %}
+            {% for act in acts %}
+                <div class="act-item">
+                    <button class="delete-btn" onclick="deleteAct({{ act.id }})">Delete</button>
+                    <div class="act-date">{{ act.completed_date }}</div>
+                    <div class="act-text">✨ {{ act.act_text }}</div>
+                    {% if act.notes %}
+                        <div class="act-notes">💭 {{ act.notes }}</div>
+                    {% endif %}
+                    <div class="impact-rating">Impact: {{ act.impact_rating }}/5</div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <h2>No acts completed yet</h2>
+                <p>Go back and complete your first act of kindness!</p>
+            </div>
+        {% endif %}
+        
+        <div class="back-btn">
+            <a href="/" class="btn">← Back to Generator</a>
+        </div>
+    </div>
+    
+    <script>
+        function deleteAct(id) {
+            if (confirm('Are you sure you want to delete this act from your history?')) {
+                window.location.href = '/delete/' + id;
+            }
+        }
+    </script>
+</body>
+</html>
