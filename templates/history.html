@@ -113,7 +113,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>📜 Your Kindness Journey</h1>
+            <h1> Your Kindness Journey</h1>
             <p>Every act of kindness makes a difference</p>
         </div>
         
@@ -122,9 +122,9 @@
                 <div class="act-item">
                     <button class="delete-btn" onclick="deleteAct({{ act.id }})">Delete</button>
                     <div class="act-date">{{ act.completed_date }}</div>
-                    <div class="act-text">✨ {{ act.act_text }}</div>
+                    <div class="act-text"> {{ act.act_text }}</div>
                     {% if act.notes %}
-                        <div class="act-notes">💭 {{ act.notes }}</div>
+                        <div class="act-notes"> {{ act.notes }}</div>
                     {% endif %}
                     <div class="impact-rating">Impact: {{ act.impact_rating }}/5</div>
                 </div>

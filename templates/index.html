@@ -171,7 +171,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>✨ Random Act of Kindness Generator ✨</h1>
+            <h1> Random Act of Kindness Generator </h1>
             <p>Spread kindness, one act at a time</p>
         </div>
         
@@ -192,19 +192,19 @@
         
         <div class="act-card">
             <div class="act-text" id="actText">{{ random_act }}</div>
-            <button class="btn" onclick="generateNewAct()">🔄 New Act</button>
-            <button class="btn btn-secondary" onclick="openCompleteModal()">✅ Complete This Act</button>
+            <button class="btn" onclick="generateNewAct()"> New Act</button>
+            <button class="btn btn-secondary" onclick="openCompleteModal()"> Complete This Act</button>
         </div>
         
         <div class="custom-acts">
-            <h3>📝 Your Custom Acts</h3>
+            <h3> Your Custom Acts</h3>
             <form action="/add-custom" method="POST">
                 <input type="text" name="custom_act" placeholder="Add your own kindness idea..." style="width: 70%; padding: 10px;">
-                <button type="submit" class="btn" style="padding: 10px 20px;">➕ Add</button>
+                <button type="submit" class="btn" style="padding: 10px 20px;"> Add</button>
             </form>
             {% for act in custom_acts %}
                 <div class="custom-act-item">
-                    💡 {{ act.act_text }}
+                     {{ act.act_text }}
                 </div>
             {% else %}
                 <p>No custom acts yet. Add your own!</p>
@@ -212,7 +212,7 @@
         </div>
         
         <div class="nav-buttons">
-            <a href="/history" class="btn">📜 View History</a>
+            <a href="/history" class="btn"> View History</a>
         </div>
     </div>
     
@@ -229,11 +229,11 @@
                 <div class="form-group">
                     <label>Impact Rating (1-5)</label>
                     <select name="impact_rating">
-                        <option value="5">5 - Life-changing! 🌟</option>
-                        <option value="4">4 - Amazing! 😊</option>
-                        <option value="3">3 - Good 👍</option>
-                        <option value="2">2 - Okay 🤔</option>
-                        <option value="1">1 - Small impact 💭</option>
+                        <option value="5">5 - Life-changing! </option>
+                        <option value="4">4 - Amazing! </option>
+                        <option value="3">3 - Good </option>
+                        <option value="2">2 - Okay </option>
+                        <option value="1">1 - Small impact </option>
                     </select>
                 </div>
                 <button type="submit" class="btn">Save & Continue</button>
